@@ -166,45 +166,47 @@
     letter-spacing:-0.01em;
   }
 
-  /* ---------- Hero ---------- */
+  /* ---------- Hero: full-bleed photo cover, not a boxed card grid ---------- */
   .hero{
-    padding-top:168px;
-    padding-bottom:64px;
     position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    overflow:hidden;
   }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1.15fr 0.85fr;
-    gap:40px;
-    align-items:center;
+  .hero-bg{position:absolute; inset:0; z-index:0;}
+  .hero-bg img{width:100%; height:100%; object-fit:cover; object-position:50% 38%;}
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(14,12,17,0.55) 0%, rgba(14,12,17,0.25) 35%, rgba(14,12,17,0.55) 72%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(14,12,17,0.45), transparent 55%);
   }
-  .hero-badges{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;}
-  .badge{
+  .hero-inner{position:relative; z-index:1; padding:160px 28px 80px;}
+  .hero-kicker{
     font-family:var(--font-mono);
-    font-size:12px;
-    font-weight:600;
-    padding:6px 12px;
-    border-radius:999px;
-    white-space:nowrap;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:18px;
   }
-  .badge.v{background:var(--violet-soft); color:#C4BAFF;}
-  .badge.c{background:var(--coral-soft); color:#FFB3BF;}
-  .badge.t{background:var(--teal-soft); color:#9FF0E2;}
   h1.hero-title{
     font-family:var(--font-display);
     font-weight:800;
-    font-size:clamp(36px, 5.6vw, 56px);
-    line-height:1.07;
-    margin:0 0 20px;
-    text-wrap:balance;
-    letter-spacing:-0.015em;
+    font-size:clamp(52px, 10vw, 128px);
+    line-height:0.98;
+    margin:0 0 26px;
+    letter-spacing:-0.02em;
   }
-  h1.hero-title em{font-style:normal; color:var(--amber);}
   .hero-sub{
-    font-size:clamp(16px, 1.9vw, 18.5px);
+    font-size:clamp(16px, 1.9vw, 19px);
     color:var(--text-dim);
-    max-width:50ch;
-    margin:0 0 32px;
+    max-width:56ch;
+    margin:0 0 36px;
   }
   .hero-sub b{color:var(--text); font-weight:700;}
   .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
@@ -227,61 +229,11 @@
   .btn-ghost{border:2px solid var(--border-strong); color:var(--text); background:transparent;}
   .btn-ghost:hover{border-color:var(--text); background:rgba(244,239,230,0.06);}
 
-  .avatar-stage{
-    position:relative;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    aspect-ratio:4/5;
-    border-radius:28px;
-    overflow:hidden;
-    border:1px solid var(--border-strong);
-    background:
-      radial-gradient(ellipse 70% 55% at 50% 30%, rgba(242,161,84,0.16), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(139,124,246,0.14), transparent 70%),
-      var(--bg-card);
-    box-shadow:0 24px 60px rgba(0,0,0,0.45);
-  }
-  .avatar-stage iframe, .avatar-stage img{
-    width:100%; height:100%;
-    border:none;
-    background:transparent;
-    object-fit:cover;
-    object-position:center 20%;
-  }
-  .avatar-emoji{
-    position:absolute;
-    background:var(--bg-card);
-    border:1px solid var(--border-strong);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.35);
-    z-index:2;
-  }
-  .ae1{width:48px;height:48px; top:16px; right:16px;}
-  .ae2{width:42px;height:42px; bottom:16px; left:16px;}
-  .avatar-credit{
-    font-family:var(--font-mono);
-    font-size:10.5px;
-    color:var(--text-faint);
-    text-align:center;
-    margin-top:10px;
-  }
-  .avatar-credit a{color:var(--text-faint); text-decoration:underline; text-decoration-color:var(--border-strong);}
-  .avatar-credit a:hover{color:var(--amber);}
-  @media (max-width:800px){
-    .hero-grid{grid-template-columns:1fr; text-align:left;}
-    .avatar-stage{order:-1; margin-bottom:8px; max-width:360px; aspect-ratio:1/1;}
-  }
-
   .stats{
     display:grid;
     grid-template-columns:repeat(4,1fr);
     gap:14px;
-    margin-top:72px;
+    margin-top:40px;
   }
   .stat{border-radius:16px; padding:20px 18px; border:1px solid var(--border); background:var(--bg-card);}
   .stat:nth-child(1){box-shadow:inset 3px 0 0 var(--amber);}
@@ -374,7 +326,8 @@
   .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; padding-bottom:100px;}
   .about-grid p{color:var(--text-dim); font-size:15.5px; margin:0 0 18px;}
   .about-grid p b{color:var(--text); font-weight:700;}
-  .fact-card{background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:8px;}
+  .fact-card{background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:8px; overflow:hidden;}
+  .fact-photo{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 15%; border-radius:12px; display:block;}
   .fact-list{list-style:none;margin:0;padding:0;}
   .fact-list li{display:flex; justify-content:space-between; gap:12px; padding:14px 14px; border-bottom:1px solid var(--border); font-size:13.5px;}
   .fact-list li:last-child{border-bottom:none;}
@@ -514,45 +467,18 @@
 
 <div class="wrap">
 
-  <!-- Hero -->
+  <!-- Hero: full-bleed photo, giant name, no boxed card -->
   <section class="hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badges">
-          <span class="badge v">🧠 GenAI</span>
-          <span class="badge c">🔎 RAG</span>
-          <span class="badge t">🤖 Agentic Systems</span>
-        </div>
-        <h1 class="hero-title">Building the <em>agents</em> that work inside real software.</h1>
-        <p class="hero-sub">Hi, I'm Ananya — an AI/ML engineer who ships <b>GenAI, RAG and agentic systems</b>, from hallucination-proof LLM pipelines to full legal-tech products running in production. Currently building at <b>Zenalyst.ai</b>, studying AI at <b>IIT Ropar</b> and Data Science at <b>IIT Madras</b>.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See the work</a>
-          <a class="btn btn-ghost" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-      <div>
-        <div class="avatar-stage">
-          <img src="img/ananya-headshot.jpg" alt="Ananya Mishra">
-        </div>
-      </div>
+    <div class="hero-bg">
+      <img src="img/scene-1-horizon.jpg" alt="Sunset horizon seen from a plane window">
     </div>
-
-    <div class="stats reveal">
-      <div class="stat">
-        <span class="stat-num">~80%</span>
-        <span class="stat-label">🎯 fewer numeric hallucinations via grounding + HITL</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">~70%</span>
-        <span class="stat-label">💸 lower LLM token cost via caching &amp; compression</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">~10×</span>
-        <span class="stat-label">⚡ agent throughput from async parallel execution</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">550K+</span>
-        <span class="stat-label">📊 transaction records analyzed for segmentation</span>
+    <div class="wrap hero-inner">
+      <div class="hero-kicker">AI/ML Engineer — GenAI · RAG · Agents</div>
+      <h1 class="hero-title">Ananya Mishra</h1>
+      <p class="hero-sub">I build the agent systems most people only prototype — then make them survive production, real data, and users who don't care how clever the model is. Currently at <b>Zenalyst.ai</b>, studying AI at <b>IIT Ropar</b> and Data Science at <b>IIT Madras</b>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See the work</a>
+        <a class="btn btn-ghost" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </section>
@@ -561,11 +487,12 @@
   <section class="journey" id="journey">
     <div class="journey-wrap">
       <div class="scene-sticky">
-        <img class="scene-img active" data-scene="1" src="img/scene-1-horizon.jpg" alt="Sunset horizon seen from a plane window">
+        <img class="scene-img active" data-scene="1" src="img/scene-7-parkpath.jpg" alt="A tree-lined path in Cubbon Park, Bengaluru">
         <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light">
         <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
-        <img class="scene-img" data-scene="4" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
-        <img class="scene-img" data-scene="5" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+        <img class="scene-img" data-scene="4" src="img/scene-6-gazebo.jpg" alt="A garden gazebo in Cubbon Park, Bengaluru">
+        <img class="scene-img" data-scene="5" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
+        <img class="scene-img" data-scene="6" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
 
         <div class="blind-cord" id="blindCord" aria-hidden="true"></div>
         <div class="blind-rail" id="blindRail" aria-hidden="true"></div>
@@ -620,39 +547,46 @@
         <div class="scene-panel" data-panel="1">
           <div class="scene-panel-inner">
             <div class="scene-kicker">Where it starts</div>
-            <h3 class="scene-heading">Most of my best ideas happen somewhere between a laptop and a layover.</h3>
-            <p class="scene-sub">I'm curious by default — about how a model fails, why a pipeline is slow, what a user actually needed instead of what they asked for. That's the thread through everything below.</p>
+            <h3 class="scene-heading">I think better walking than sitting at a desk.</h3>
+            <p class="scene-sub">Half my debugging happens on a walk, not in front of a terminal. By the time I'm back at my laptop I usually already know what's wrong.</p>
             <a class="btn btn-ghost" href="#about" style="border-color:#fff;color:#fff;">Read my story</a>
           </div>
         </div>
         <div class="scene-panel" data-panel="2">
           <div class="scene-panel-inner">
             <div class="scene-kicker">What I ship</div>
-            <h3 class="scene-heading">Agents that run inside real software, not just notebooks.</h3>
-            <p class="scene-sub">ZenLegal went from a blank repo to production for a real enterprise client, with me as the only engineer on it — the templating, the reconciliation engine, the auth, the deploy.</p>
+            <h3 class="scene-heading">ZenLegal didn't exist a year ago. Now it reconciles real property deeds for a paying client.</h3>
+            <p class="scene-sub">I was the only engineer on it — the templating, the reconciliation logic, the auth, the deploy. No one else to hand the hard parts to.</p>
             <a class="btn btn-ghost" href="#experience" style="border-color:#fff;color:#fff;">See the work</a>
           </div>
         </div>
         <div class="scene-panel" data-panel="3">
           <div class="scene-panel-inner">
             <div class="scene-kicker">Scale</div>
-            <h3 class="scene-heading">Built for people who never see the model, just the outcome.</h3>
-            <p class="scene-sub">Production users don't care about your architecture diagram. They care that the deed reconciled correctly and the dashboard loaded fast. I design backward from that.</p>
+            <h3 class="scene-heading">Nobody using it cares what model is behind it.</h3>
+            <p class="scene-sub">They care whether the deed reconciled and whether the dashboard loaded before they lost patience. I design backward from that, not from the architecture diagram.</p>
             <a class="btn btn-ghost" href="#projects" style="border-color:#fff;color:#fff;">View projects</a>
           </div>
         </div>
         <div class="scene-panel" data-panel="4">
           <div class="scene-panel-inner">
             <div class="scene-kicker">How I work</div>
-            <h3 class="scene-heading">I'd rather fix the root cause than patch the symptom.</h3>
-            <p class="scene-sub">Grounding checks, golden datasets, regression suites before rollback — the boring evaluation work is what made a ~80% hallucination cut stick instead of regressing next sprint.</p>
+            <h3 class="scene-heading">I'd rather spend a day finding the real bug than an hour patching around it.</h3>
+            <p class="scene-sub">Grounding checks, golden datasets, a regression suite before anything ships — unglamorous, but it's the only reason a ~80% hallucination cut actually held past the first sprint.</p>
             <a class="btn btn-ghost" href="#skills" style="border-color:#fff;color:#fff;">My stack</a>
           </div>
         </div>
         <div class="scene-panel" data-panel="5">
           <div class="scene-panel-inner">
-            <div class="scene-kicker">What's next</div>
-            <h3 class="scene-heading">Building something with agents? Let's talk.</h3>
+            <div class="scene-kicker">Where this is going</div>
+            <h3 class="scene-heading">I don't know yet what the next hard problem looks like.</h3>
+            <p class="scene-sub">But I'd rather be the one debugging it at 11pm than just reviewing the ticket.</p>
+          </div>
+        </div>
+        <div class="scene-panel" data-panel="6">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">Say hi</div>
+            <h3 class="scene-heading">If you made it this far, let's actually talk.</h3>
             <p class="scene-sub">Open to conversations about GenAI systems, RAG pipelines and agentic products — or just a good engineering problem.</p>
             <a class="btn btn-primary" href="#contact">Get in touch</a>
           </div>
@@ -671,6 +605,7 @@
         <p>Outside work, I study <b>Artificial Intelligence</b> at IIT Ropar and <b>Data Science &amp; Programming</b> at IIT Madras, and build smaller systems — face-authentication, parking management, retail analytics — to keep my fundamentals sharp.</p>
       </div>
       <div class="fact-card">
+        <img class="fact-photo" src="img/ananya-headshot.jpg" alt="Ananya Mishra">
         <ul class="fact-list">
           <li><span class="fact-k">🧑‍💻 ROLE</span><span class="fact-v">AI/ML Engineer, Zenalyst.ai</span></li>
           <li><span class="fact-k">🎯 FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
@@ -679,6 +614,25 @@
           <li><span class="fact-k">🎓 EDUCATION</span><span class="fact-v">IIT Ropar · IIT Madras</span></li>
           <li><span class="fact-k">📧 EMAIL</span><span class="fact-v">ananyaa.mishra02@gmail.com</span></li>
         </ul>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="stat-num">~80%</span>
+        <span class="stat-label">🎯 fewer numeric hallucinations via grounding + HITL</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">~70%</span>
+        <span class="stat-label">💸 lower LLM token cost via caching &amp; compression</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">~10×</span>
+        <span class="stat-label">⚡ agent throughput from async parallel execution</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">550K+</span>
+        <span class="stat-label">📊 transaction records analyzed for segmentation</span>
       </div>
     </div>
   </section>
@@ -916,9 +870,10 @@
       var ctx, master, filt, noiseGain, padGain, on = false;
       var btn = document.getElementById('soundBtn');
       var MOOD = [
-        { cut: 1500, pad: 0.015 },  // horizon: open air
+        { cut: 1400, pad: 0.02 },   // park path: quiet, woodsy
         { cut: 2200, pad: 0.03 },   // city light: brighter
         { cut: 900,  pad: 0.02 },   // Vidhana Soudha: grand, hushed
+        { cut: 1200, pad: 0.025 },  // gazebo: airy green
         { cut: 3200, pad: 0.01 },   // storm: windy hiss
         { cut: 700,  pad: 0.045 }   // rainbow: warm, settled
       ];
@@ -1045,7 +1000,10 @@
           t_hair = reduced ? 0 : Math.sin(now * 0.0012) * 2;
         }
 
-        var k = reduced ? 1 : 0.16;
+        // snappier tracking during the reach/pull/wave gesture so the arm doesn't visibly
+        // keep settling after the scene has already finished revealing
+        var gesturing = last ? d > 0.3 : (!last && d >= R0);
+        var k = reduced ? 1 : (gesturing ? 0.32 : 0.16);
         cur.hipL += (t_hipL - cur.hipL) * k; cur.hipR += (t_hipR - cur.hipR) * k;
         cur.kneeL += (t_kneeL - cur.kneeL) * k; cur.kneeR += (t_kneeR - cur.kneeR) * k;
         cur.shL += (t_shL - cur.shL) * k; cur.shR += (t_shR - cur.shR) * k;
@@ -1096,18 +1054,21 @@
         nextImg.style.opacity = "1"; nextImg.style.zIndex = "2";
         kenBurns(nextImg, c - (ch + 1), mx, my);
 
-        var vhPx = window.innerHeight, clipPx;
-        if (dch < R0) clipPx = 0;
-        else if (dch >= R1) clipPx = vhPx;
-        else clipPx = clamp(Avatar.getHandScreenY(), 0, vhPx);
+        // the reveal is driven by the gesture-progress value (u2) that also poses her arm for the
+        // pull, not by the hand's raw screen position: her arm only physically travels a small part
+        // of the screen (it's a ~90-unit-long arm anchored near the bottom of the frame), so tying the
+        // reveal directly to its pixel position left it crawling almost nowhere for most of the
+        // gesture, then snapping open all at once right at the end. Driving it from u2 instead makes
+        // the reveal and the rail sweep the full screen smoothly, in lockstep with the gesture itself.
+        var vhPx = window.innerHeight;
+        var u2 = clamp((dch - R0) / (R1 - R0), 0, 1);
+        var clipPx = vhPx * ease(u2);
         nextImg.style.clipPath = "inset(0 0 " + Math.max(0, vhPx - clipPx).toFixed(1) + "px 0)";
 
-        // the cord and rail make the reveal read as "she is pulling a window blind down",
-        // driven by the exact same hand position as the clip above, so they can't drift apart
         if (dch >= R0 && dch < R1){
-          var hy = clamp(Avatar.getHandScreenY(), 0, vhPx), hx = Avatar.getHandScreenX();
-          if (blindRail){ blindRail.style.opacity = "1"; blindRail.style.top = hy.toFixed(1) + "px"; }
-          if (blindCord){ blindCord.style.opacity = "1"; blindCord.style.left = hx.toFixed(1) + "px"; blindCord.style.height = hy.toFixed(1) + "px"; }
+          var hx = Avatar.getHandScreenX();
+          if (blindRail){ blindRail.style.opacity = "1"; blindRail.style.top = clipPx.toFixed(1) + "px"; }
+          if (blindCord){ blindCord.style.opacity = "1"; blindCord.style.left = hx.toFixed(1) + "px"; blindCord.style.height = clipPx.toFixed(1) + "px"; }
         }
       }
 

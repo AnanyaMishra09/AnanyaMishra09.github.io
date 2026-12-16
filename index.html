@@ -261,18 +261,6 @@
     will-change:opacity, transform;
     transform-origin:center center;
   }
-  /* most of these are vertical phone photos; on a wide desktop viewport, cropping them to
-     fill edge-to-edge zooms into a thin sliver of the original frame. Showing the whole photo
-     letterboxed keeps the composition intact and reads as an intentional landscape slide. On
-     mobile the viewport is narrow and tall already, so a plain full-bleed crop still looks right. */
-  @media (min-width:701px){
-    .scene-img{
-      object-fit:contain;
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(242,161,84,0.07), transparent 70%),
-        var(--bg);
-    }
-  }
   .scene-sticky::after{
     content:"";
     position:absolute; inset:0;
@@ -382,7 +370,7 @@
   .project:nth-child(4){border-top-color:var(--violet);}
   .project:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,0.35); border-color:var(--border-strong);}
   .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;}
-  .project-icon{font-size:26px;}
+  .project-icon{font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint);}
   .project-title{font-family:var(--font-display); font-size:19px; font-weight:800; margin-top:8px;}
   .project-link{
     font-family:var(--font-mono); font-size:11px; font-weight:600; color:var(--text);
@@ -468,7 +456,7 @@
       <li><a href="#education">Education</a></li>
     </ul>
     <div class="nav-ctas">
-      <button class="nav-pill btn-sound" id="soundBtn" type="button" aria-pressed="false">🔈 Sound off</button>
+      <button class="nav-pill btn-sound" id="soundBtn" type="button" aria-pressed="false">Sound off</button>
       <a class="nav-pill" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub</a>
       <a class="nav-cta" href="mailto:ananyaa.mishra02@gmail.com">Say hello</a>
     </div>
@@ -497,12 +485,12 @@
   <section class="journey" id="journey">
     <div class="journey-wrap">
       <div class="scene-sticky">
-        <img class="scene-img active" data-scene="1" src="img/scene-7-parkpath.jpg" alt="A tree-lined path in Cubbon Park, Bengaluru">
-        <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light">
-        <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
-        <img class="scene-img" data-scene="4" src="img/scene-6-gazebo.jpg" alt="A garden gazebo in Cubbon Park, Bengaluru">
-        <img class="scene-img" data-scene="5" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
-        <img class="scene-img" data-scene="6" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+        <img class="scene-img active" data-scene="1" src="img/scene-7-parkpath.jpg" alt="A tree-lined path in Cubbon Park, Bengaluru" style="object-position:50% 45%;">
+        <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light" style="object-position:50% 25%;">
+        <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors" style="object-position:50% 30%;">
+        <img class="scene-img" data-scene="4" src="img/scene-6-gazebo.jpg" alt="A garden gazebo in Cubbon Park, Bengaluru" style="object-position:45% 30%;">
+        <img class="scene-img" data-scene="5" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city" style="object-position:50% 55%;">
+        <img class="scene-img" data-scene="6" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops" style="object-position:50% 45%;">
 
         <div class="blind-cord" id="blindCord" aria-hidden="true"></div>
         <div class="blind-rail" id="blindRail" aria-hidden="true"></div>
@@ -562,7 +550,7 @@
 
   <!-- About -->
   <section id="about">
-    <div class="kicker">👋 About me</div>
+    <div class="kicker">About me</div>
     <div class="about-grid reveal">
       <div>
         <p>I work at the layer between research-grade LLM techniques and software people actually rely on. At <b>Zenalyst.ai</b> I've been the sole engineer behind ZenLegal, a legal-tech platform that generates and reconciles property sale deeds for a real-estate enterprise client, built end to end, from the Jinja2 templating engine to the Dockerized production stack behind it.</p>
@@ -572,12 +560,12 @@
       <div class="fact-card">
         <img class="fact-photo" src="img/ananya-headshot.jpg" alt="Ananya Mishra">
         <ul class="fact-list">
-          <li><span class="fact-k">🧑‍💻 ROLE</span><span class="fact-v">AI/ML Engineer, Zenalyst.ai</span></li>
-          <li><span class="fact-k">🎯 FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
-          <li><span class="fact-k">💬 LANGUAGES</span><span class="fact-v">Python · TS · SQL · C++</span></li>
-          <li><span class="fact-k">📍 LOCATION</span><span class="fact-v">India</span></li>
-          <li><span class="fact-k">🎓 EDUCATION</span><span class="fact-v">IIT Ropar · IIT Madras</span></li>
-          <li><span class="fact-k">📧 EMAIL</span><span class="fact-v">ananyaa.mishra02@gmail.com</span></li>
+          <li><span class="fact-k">ROLE</span><span class="fact-v">AI/ML Engineer, Zenalyst.ai</span></li>
+          <li><span class="fact-k">FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
+          <li><span class="fact-k">LANGUAGES</span><span class="fact-v">Python · TS · SQL · C++</span></li>
+          <li><span class="fact-k">LOCATION</span><span class="fact-v">India</span></li>
+          <li><span class="fact-k">EDUCATION</span><span class="fact-v">IIT Ropar · IIT Madras</span></li>
+          <li><span class="fact-k">EMAIL</span><span class="fact-v">ananyaa.mishra02@gmail.com</span></li>
         </ul>
       </div>
     </div>
@@ -585,26 +573,26 @@
     <div class="stats reveal">
       <div class="stat">
         <span class="stat-num">~80%</span>
-        <span class="stat-label">🎯 fewer numeric hallucinations via grounding + HITL</span>
+        <span class="stat-label">fewer numeric hallucinations via grounding + HITL</span>
       </div>
       <div class="stat">
         <span class="stat-num">~70%</span>
-        <span class="stat-label">💸 lower LLM token cost via caching &amp; compression</span>
+        <span class="stat-label">lower LLM token cost via caching &amp; compression</span>
       </div>
       <div class="stat">
         <span class="stat-num">~10×</span>
-        <span class="stat-label">⚡ agent throughput from async parallel execution</span>
+        <span class="stat-label">agent throughput from async parallel execution</span>
       </div>
       <div class="stat">
         <span class="stat-num">550K+</span>
-        <span class="stat-label">📊 transaction records analyzed for segmentation</span>
+        <span class="stat-label">transaction records analyzed for segmentation</span>
       </div>
     </div>
   </section>
 
   <!-- Experience -->
   <section id="experience">
-    <div class="kicker">💼 Work experience</div>
+    <div class="kicker">Work experience</div>
     <h2 class="heading">A year building production AI systems, not demos.</h2>
 
     <div class="xp-block reveal">
@@ -615,7 +603,7 @@
         </div>
         <div class="xp-stack">Python · FastAPI · LLMs · RAG · MCP · Langfuse</div>
 
-        <div class="xp-sub">⚖️ ZenLegal · Sale Deed Automation Platform <span class="sub-stack">React · FastAPI · PostgreSQL · Claude API · Docker · sole engineer</span></div>
+        <div class="xp-sub">ZenLegal · Sale Deed Automation Platform <span class="sub-stack">React · FastAPI · PostgreSQL · Claude API · Docker · sole engineer</span></div>
         <ul class="bullets">
           <li>Independently designed, built and shipped a legal-tech platform that <b>generates, reconciles and queries property sale deeds</b>, delivered end-to-end to production for a high-value real-estate enterprise client.</li>
           <li>Built LLM-driven templatization that auto-detects placeholders in <b>.docx</b> deeds and converts them to Jinja2 templates, merging customer and property records into registry-ready deeds via docxtpl.</li>
@@ -624,7 +612,7 @@
           <li>Shipped with JWT auth and role-based access control, audit logging, and a <b>Dockerized 4-service stack</b> (Postgres, API, cron sync, React) behind Caddy TLS on AWS.</li>
         </ul>
 
-        <div class="xp-sub">⚙️ Core AI Platform</div>
+        <div class="xp-sub">Core AI Platform</div>
         <ul class="bullets">
           <li>Architected <b>MCP-based agent orchestration</b> with custom connectors for Postgres, Snowflake, Outlook and Zoho, including switchable MCP vs. core-SQL routing for cost/latency-optimised execution.</li>
           <li>Engineered a deterministic grounding checker and multi-layer guardrails for financial outputs, cutting numeric hallucinations <b>~80%</b> via HITL enforcement and automatic retry with template fallback.</li>
@@ -638,13 +626,13 @@
 
   <!-- Projects -->
   <section id="projects">
-    <div class="kicker">🚀 Selected projects</div>
+    <div class="kicker">Selected projects</div>
     <h2 class="heading">Smaller systems, built to understand the fundamentals.</h2>
 
     <div class="project-grid reveal">
       <div class="project">
         <div class="project-top">
-          <div class="project-icon">🔐</div>
+          <div class="project-icon">Auth</div>
           <a class="project-link" href="https://github.com/AnanyaMishra09/face_auth_frontend" target="_blank" rel="noopener">repo ↗</a>
         </div>
         <div class="project-title">FaceAuth</div>
@@ -656,7 +644,7 @@
 
       <div class="project">
         <div class="project-top">
-          <div class="project-icon">🔍</div>
+          <div class="project-icon">ML</div>
           <a class="project-link" href="https://github.com/AnanyaMishra09/visual-similarity-search" target="_blank" rel="noopener">repo ↗</a>
         </div>
         <div class="project-title">Visual Similarity Search</div>
@@ -668,7 +656,7 @@
 
       <div class="project">
         <div class="project-top">
-          <div class="project-icon">🅿️</div>
+          <div class="project-icon">Systems</div>
           <a class="project-link" href="https://github.com/AnanyaMishra09/QUICK_PARK-" target="_blank" rel="noopener">repo ↗</a>
         </div>
         <div class="project-title">Vehicle Parking Management</div>
@@ -680,7 +668,7 @@
 
       <div class="project">
         <div class="project-top">
-          <div class="project-icon">🛍️</div>
+          <div class="project-icon">Data</div>
           <a class="project-link" href="https://github.com/AnanyaMishra09/BLACK_FRIDAY_ANALYSIS" target="_blank" rel="noopener">repo ↗</a>
         </div>
         <div class="project-title">Black Friday Sales Analysis</div>
@@ -694,47 +682,47 @@
 
   <!-- Skills -->
   <section id="skills">
-    <div class="kicker">🧠 Technical stack</div>
+    <div class="kicker">Technical stack</div>
     <h2 class="heading">What I build with.</h2>
 
     <div class="skills-grid reveal">
       <div class="skill-cat">
-        <h3>🧩 GenAI / LLM</h3>
+        <h3>GenAI / LLM</h3>
         <div class="skill-tags">
           <span>OpenAI API</span><span>Anthropic Claude</span><span>Ollama</span><span>Hugging Face</span>
           <span>LlamaIndex</span><span>FAISS</span><span>BGE</span><span>Embeddings</span><span>Prompt Engineering</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h3>🤖 Agents &amp; MCP</h3>
+        <h3>Agents &amp; MCP</h3>
         <div class="skill-tags">
           <span>Model Context Protocol</span><span>Agent Orchestration</span><span>Multi-model Routing</span>
           <span>RAG Pipelines</span><span>Guardrails</span><span>HITL</span><span>Streaming Responses</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h3>📈 Evaluation &amp; Observability</h3>
+        <h3>Evaluation &amp; Observability</h3>
         <div class="skill-tags">
           <span>deepeval</span><span>Langfuse</span><span>LLM-as-judge</span><span>Grounding Metrics</span>
           <span>A/B Testing</span><span>Regression Suites</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h3>🔬 ML / DL</h3>
+        <h3>ML / DL</h3>
         <div class="skill-tags">
           <span>Regression</span><span>Classification</span><span>Clustering</span><span>NLP</span>
           <span>TensorFlow</span><span>PyTorch</span><span>OpenCV</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h3>🗄️ Backend &amp; Data</h3>
+        <h3>Backend &amp; Data</h3>
         <div class="skill-tags">
           <span>FastAPI</span><span>Flask</span><span>Supabase</span><span>PostgreSQL</span>
           <span>Snowflake</span><span>SQLite</span><span>REST APIs</span><span>Async Processing</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h3>🎨 Frontend &amp; Systems</h3>
+        <h3>Frontend &amp; Systems</h3>
         <div class="skill-tags">
           <span>React (Vite + Tailwind)</span><span>Framer Motion</span><span>Chart.js</span>
           <span>Microservices</span><span>Mermaid</span><span>DBMS</span><span>DSA</span>
@@ -745,7 +733,7 @@
 
   <!-- Education -->
   <section id="education">
-    <div class="kicker">🎓 Education</div>
+    <div class="kicker">Education</div>
     <h2 class="heading">Learning in parallel with shipping.</h2>
 
     <div class="edu-list reveal">
@@ -776,10 +764,10 @@
   <!-- Contact -->
   <section class="contact-section" id="contact">
     <div class="contact-card reveal">
-      <h2>Building something with agents? Let's talk. 💬</h2>
+      <h2>Building something with agents? Let's talk.</h2>
       <p>Open to conversations about GenAI systems, RAG pipelines and agentic products, or just a good engineering problem.</p>
       <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:ananyaa.mishra02@gmail.com">📧 ananyaa.mishra02@gmail.com</a>
+        <a class="btn btn-primary" href="mailto:ananyaa.mishra02@gmail.com">ananyaa.mishra02@gmail.com</a>
         <a class="btn btn-ghost" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/ananya-mishra-ba0094314/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
@@ -787,7 +775,7 @@
   </section>
 
   <footer>
-    <span>© 2026 Ananya Mishra. Built by hand. ✨</span>
+    <span>© 2026 Ananya Mishra. Built by hand.</span>
     <span>Designed &amp; coded with Claude</span>
   </footer>
 
@@ -863,7 +851,7 @@
         on = v;
         if (v && !ctx) build();
         if (ctx) { if (v) ctx.resume(); master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.35); }
-        if (btn) { btn.setAttribute("aria-pressed", v ? "true" : "false"); btn.textContent = v ? "🔊 Sound on" : "🔈 Sound off"; }
+        if (btn) { btn.setAttribute("aria-pressed", v ? "true" : "false"); btn.textContent = v ? "Sound on" : "Sound off"; }
         try { localStorage.setItem("ananya_sound", v ? "1" : "0"); } catch (e) {}
       }
       if (btn) btn.addEventListener("click", function(){ set(!on); });
@@ -886,7 +874,7 @@
 
     function kenBurns(img, d, mx, my){
       var life = clamp(d + 0.5, 0, 1);
-      var sc = 1 + life * 0.08, ty = -life * 22 + my * 8, tx = mx * 12;
+      var sc = 1.06 + life * 0.18, ty = -life * 42 + my * 10, tx = mx * 16;
       img.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
     }
 

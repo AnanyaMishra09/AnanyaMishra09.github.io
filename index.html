@@ -170,7 +170,9 @@
     overflow:hidden;
   }
   .hero-bg{position:absolute; inset:0; z-index:0;}
+  .hero-bg picture{display:contents;}
   .hero-bg img{width:100%; height:100%; object-fit:cover; object-position:50% 50%;}
+  @media (max-width:700px){ .hero-bg img{object-position:50% 38%;} }
   .hero-bg::after{
     content:"";
     position:absolute; inset:0;
@@ -243,13 +245,25 @@
     overflow:hidden;
     z-index:0;
   }
+  picture.scene-pic{display:contents;}
   .scene-img{
     position:absolute; inset:0;
     width:100%; height:100%;
     object-fit:cover;
+    object-position:50% 50%;
     opacity:0;
     will-change:opacity, transform;
     transform-origin:center center;
+  }
+  .scene-img[data-scene="4"]{object-position:45% 50%;}
+  /* below 700px the <source> swaps to the original, uncropped photo, which needs its own vertical framing */
+  @media (max-width:700px){
+    .scene-img[data-scene="1"]{object-position:50% 45%;}
+    .scene-img[data-scene="2"]{object-position:50% 25%;}
+    .scene-img[data-scene="3"]{object-position:50% 30%;}
+    .scene-img[data-scene="4"]{object-position:45% 30%;}
+    .scene-img[data-scene="5"]{object-position:50% 55%;}
+    .scene-img[data-scene="6"]{object-position:50% 45%;}
   }
   .scene-sticky::after{
     content:"";
@@ -452,7 +466,10 @@
   <!-- Hero: full-bleed photo, giant name, no boxed card -->
   <section class="hero" id="top">
     <div class="hero-bg">
-      <img src="img/scene-1-horizon.jpg" alt="Sunset horizon seen from a plane window">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/scene-1-horizon-mobile.jpg">
+        <img src="img/scene-1-horizon.jpg" alt="Sunset horizon seen from a plane window">
+      </picture>
     </div>
     <div class="wrap hero-inner">
       <div class="hero-kicker">AI/ML Engineer · GenAI · RAG · Agents</div>
@@ -469,12 +486,30 @@
   <section class="journey" id="journey">
     <div class="journey-wrap">
       <div class="scene-sticky">
-        <img class="scene-img active" data-scene="1" src="img/scene-7-parkpath.jpg" alt="A tree-lined path in Cubbon Park, Bengaluru" style="object-position:50% 50%;">
-        <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light" style="object-position:50% 50%;">
-        <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors" style="object-position:50% 50%;">
-        <img class="scene-img" data-scene="4" src="img/scene-6-gazebo.jpg" alt="A garden gazebo in Cubbon Park, Bengaluru" style="object-position:45% 50%;">
-        <img class="scene-img" data-scene="5" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city" style="object-position:50% 50%;">
-        <img class="scene-img" data-scene="6" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops" style="object-position:50% 50%;">
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-7-parkpath-mobile.jpg">
+          <img class="scene-img active" data-scene="1" src="img/scene-7-parkpath.jpg" alt="A tree-lined path in Cubbon Park, Bengaluru">
+        </picture>
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-2-building-mobile.jpg">
+          <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light">
+        </picture>
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-3-vidhanasoudha-mobile.jpg">
+          <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
+        </picture>
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-6-gazebo-mobile.jpg">
+          <img class="scene-img" data-scene="4" src="img/scene-6-gazebo.jpg" alt="A garden gazebo in Cubbon Park, Bengaluru">
+        </picture>
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-4-storm-mobile.jpg">
+          <img class="scene-img" data-scene="5" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
+        </picture>
+        <picture class="scene-pic">
+          <source media="(max-width:700px)" srcset="img/scene-5-rainbow-mobile.jpg">
+          <img class="scene-img" data-scene="6" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+        </picture>
 
         <div class="blind-cord" id="blindCord" aria-hidden="true"></div>
         <div class="blind-rail" id="blindRail" aria-hidden="true"></div>

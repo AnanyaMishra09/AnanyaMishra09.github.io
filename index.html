@@ -315,7 +315,17 @@
     background:linear-gradient(90deg, rgba(14,12,17,0.92) 0%, rgba(14,12,17,0.55) 45%, rgba(14,12,17,0.25) 75%, rgba(14,12,17,0.55) 100%);
     z-index:1;
   }
-  .scene-track{position:relative; z-index:2; margin-top:-100vh;}
+  .avatar-figure{
+    position:absolute; left:50%; bottom:4%;
+    height:46vh; width:auto;
+    transform:translateX(-50%);
+    z-index:2;
+    pointer-events:none;
+    filter:drop-shadow(0 18px 22px rgba(0,0,0,0.5));
+  }
+  .avatar-figure svg{display:block; height:100%; width:auto; overflow:visible;}
+  @media (max-width:700px){ .avatar-figure{height:32vh; bottom:3%;} }
+  .scene-track{position:relative; z-index:3; margin-top:-100vh;}
   .scene-panel{
     min-height:100vh;
     display:flex;
@@ -545,6 +555,52 @@
         <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
         <img class="scene-img" data-scene="4" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
         <img class="scene-img" data-scene="5" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+
+        <div class="avatar-figure" aria-hidden="true">
+          <svg id="avatarRig" viewBox="0 0 160 300">
+            <g fill="#15121b" stroke="#F2A154" stroke-opacity="0.35" stroke-width="1">
+              <ellipse cx="80" cy="282" rx="28" ry="7" fill="#000" stroke="none" opacity="0.3"></ellipse>
+              <g id="rig" transform="translate(80,230)">
+                <g id="hair">
+                  <path d="M -16 -156 C -30 -134 -30 -84 -12 -46 L -4 -50 C -18 -86 -16 -128 -6 -150 Z"></path>
+                  <path d="M 16 -156 C 30 -134 30 -84 12 -46 L 4 -50 C 18 -86 16 -128 6 -150 Z"></path>
+                </g>
+                <g id="legL" transform="translate(-9,0) rotate(0)">
+                  <rect x="-8" y="0" width="16" height="56" rx="8"></rect>
+                  <g id="legLlow" transform="translate(0,56) rotate(0)">
+                    <rect x="-7" y="0" width="14" height="54" rx="7"></rect>
+                    <path d="M -7 54 h22 a6 6 0 0 1 0 12 h-22 a6 6 0 0 1 0 -12 Z"></path>
+                  </g>
+                </g>
+                <g id="legR" transform="translate(9,0) rotate(0)">
+                  <rect x="-8" y="0" width="16" height="56" rx="8"></rect>
+                  <g id="legRlow" transform="translate(0,56) rotate(0)">
+                    <rect x="-7" y="0" width="14" height="54" rx="7"></rect>
+                    <path d="M -7 54 h22 a6 6 0 0 1 0 12 h-22 a6 6 0 0 1 0 -12 Z"></path>
+                  </g>
+                </g>
+                <rect x="-20" y="-98" width="40" height="100" rx="16"></rect>
+                <g id="armL" transform="translate(-20,-92) rotate(0)">
+                  <rect x="-7" y="0" width="14" height="44" rx="7"></rect>
+                  <g id="armLlow" transform="translate(0,44) rotate(0)">
+                    <rect x="-6" y="0" width="12" height="40" rx="6"></rect>
+                    <circle cx="0" cy="40" r="7"></circle>
+                  </g>
+                </g>
+                <g id="armR" transform="translate(20,-92) rotate(0)">
+                  <rect x="-7" y="0" width="14" height="44" rx="7"></rect>
+                  <g id="armRlow" transform="translate(0,44) rotate(0)">
+                    <rect x="-6" y="0" width="12" height="40" rx="6"></rect>
+                    <circle cx="0" cy="40" r="7"></circle>
+                  </g>
+                </g>
+                <g transform="translate(0,-98)">
+                  <circle cx="0" cy="-34" r="21"></circle>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
       </div>
       <div class="scene-track">
         <div class="scene-panel" data-panel="1">
@@ -822,6 +878,7 @@
   (function(){
     function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }
     function ease(t){ return t * t * (3 - 2 * t); }
+    function lerp(a,b,t){ return a + (b - a) * t; }
 
     var wrap = document.querySelector('.journey-wrap');
     var sceneImgs = Array.prototype.slice.call(document.querySelectorAll('.scene-img'));
@@ -890,7 +947,79 @@
       }, { passive: true });
     }
 
-    function render(){
+    // ---- avatar: an original, faceless silhouette figure, rigged with joints and ----
+    // ---- posed procedurally (walk / pull / wave) from the same scroll-driven progress ----
+    var Avatar = (function(){
+      var legL = document.getElementById("legL"), legLlow = document.getElementById("legLlow");
+      var legR = document.getElementById("legR"), legRlow = document.getElementById("legRlow");
+      var armL = document.getElementById("armL"), armLlow = document.getElementById("armLlow");
+      var armR = document.getElementById("armR"), armRlow = document.getElementById("armRlow");
+      var hair = document.getElementById("hair");
+      if (!legL) return { update: function(){} };
+
+      var walkPhase = 0, prevP = 0;
+      var cur = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, shL: 0, shR: 0, elL: 0, elR: 0, hairSway: 0 };
+
+      function setJoint(el, x, y, deg){ el.setAttribute("transform", "translate(" + x + "," + y + ") rotate(" + deg.toFixed(2) + ")"); }
+
+      function update(c, now, reduced){
+        var vel = reduced ? 0 : (p - prevP); prevP = p;
+        var go = clamp(Math.abs(vel) / 0.0035, 0, 1);
+        walkPhase += (vel >= 0 ? 1 : -1) * 0.028 * go;
+
+        var N5 = N - 1;
+        var ch = clamp(Math.floor(c), 0, N5);
+        var d = c - ch;
+        if (p >= 1) { ch = N5; d = 1; }
+        var last = ch === N5;
+
+        var t_hipL = 0, t_hipR = 0, t_kneeL = 0, t_kneeR = 0, t_shL = 0, t_shR = 0, t_elL = 0, t_elR = 0, t_hair = 0;
+
+        if (last && d > 0.3){
+          // finale: wave hello
+          var u = clamp((d - 0.3) / 0.5, 0, 1);
+          t_shR = lerp(6, 150, ease(Math.min(u * 2.2, 1)));
+          t_elR = 150 + (reduced ? 0 : Math.sin(now * 0.009) * 16);
+        } else if (!last && d >= 0.76){
+          // chapter turn: reach up and pull the next scene into view
+          var u2 = clamp((d - 0.76) / 0.24, 0, 1);
+          var reach = ease(clamp(u2 / 0.4, 0, 1));
+          var pull = ease(clamp((u2 - 0.4) / 0.6, 0, 1));
+          t_shR = lerp(8, 162, reach) - pull * 20;
+          t_elR = lerp(4, 12, reach) + pull * 78;
+        } else if (go > 0.02){
+          // walking
+          var ph = walkPhase * Math.PI * 2;
+          t_hipL = Math.sin(ph) * 26;
+          t_hipR = Math.sin(ph + Math.PI) * 26;
+          t_kneeL = Math.max(0, Math.sin(ph + 1.0)) * 46;
+          t_kneeR = Math.max(0, Math.sin(ph + Math.PI + 1.0)) * 46;
+          t_shL = Math.sin(ph + Math.PI) * 20;
+          t_shR = Math.sin(ph) * 20;
+          t_elL = 10 + Math.max(0, -Math.sin(ph + Math.PI)) * 18;
+          t_elR = 10 + Math.max(0, -Math.sin(ph)) * 18;
+          t_hair = Math.sin(ph * 0.9) * 6;
+        } else {
+          t_hair = reduced ? 0 : Math.sin(now * 0.0012) * 2;
+        }
+
+        var k = reduced ? 1 : 0.16;
+        cur.hipL += (t_hipL - cur.hipL) * k; cur.hipR += (t_hipR - cur.hipR) * k;
+        cur.kneeL += (t_kneeL - cur.kneeL) * k; cur.kneeR += (t_kneeR - cur.kneeR) * k;
+        cur.shL += (t_shL - cur.shL) * k; cur.shR += (t_shR - cur.shR) * k;
+        cur.elL += (t_elL - cur.elL) * k; cur.elR += (t_elR - cur.elR) * k;
+        cur.hairSway += (t_hair - cur.hairSway) * k;
+
+        setJoint(legL, -9, 0, cur.hipL); setJoint(legLlow, 0, 56, -Math.min(cur.kneeL, 70));
+        setJoint(legR, 9, 0, cur.hipR); setJoint(legRlow, 0, 56, -Math.min(cur.kneeR, 70));
+        setJoint(armL, -20, -92, cur.shL); setJoint(armLlow, 0, 44, cur.elL);
+        setJoint(armR, 20, -92, cur.shR); setJoint(armRlow, 0, 44, cur.elR);
+        if (hair) hair.setAttribute("transform", "skewX(" + cur.hairSway.toFixed(2) + ")");
+      }
+      return { update: update };
+    })();
+
+    function render(now){
       var c = p * (N - 1);
       mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
       for (var i = 0; i < N; i++){
@@ -909,12 +1038,13 @@
         panels[j].style.opacity = pa.toFixed(3);
         panels[j].style.transform = "translate3d(0," + ((1 - pa) * 22).toFixed(1) + "px,0)";
       }
+      Avatar.update(c, now || 0, reduced);
       Sound.mood(Math.round(clamp(c, 0, N - 1)));
     }
 
-    function tick(){
+    function tick(now){
       p += (target - p) * (reduced ? 1 : 0.09);
-      render();
+      render(now);
       requestAnimationFrame(tick);
     }
 

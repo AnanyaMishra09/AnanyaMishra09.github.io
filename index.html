@@ -879,14 +879,13 @@
     function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }
     function ease(t){ return t * t * (3 - 2 * t); }
     function lerp(a,b,t){ return a + (b - a) * t; }
-    var PULL_W = 0.24; // scene image only transitions during the same window as the avatar's pull gesture
-    function sceneOpacity(d, isLast){
-      if (d < -PULL_W) return 0;
-      if (d < 0) return clamp((d + PULL_W) / PULL_W, 0, 1);
-      if (isLast) return 1;
-      if (d < 1 - PULL_W) return 1;
-      if (d < 1) return clamp(1 - (d - (1 - PULL_W)) / PULL_W, 0, 1);
-      return 0;
+    var R0 = 0.52, R1 = 0.97; // part of a chapter where she reaches up and pulls the next scene into view
+    // forward kinematics: shoulder -> elbow -> hand, so the reveal can be driven by where the hand actually is
+    function fkHand(shx, shy, shDeg, elDeg, upperLen, foreLen){
+      var a1 = shDeg * Math.PI / 180;
+      var ex = shx - upperLen * Math.sin(a1), ey = shy + upperLen * Math.cos(a1);
+      var a2 = (shDeg + elDeg) * Math.PI / 180;
+      return { x: ex - foreLen * Math.sin(a2), y: ey + foreLen * Math.cos(a2) };
     }
 
     var wrap = document.querySelector('.journey-wrap');
@@ -964,10 +963,21 @@
       var armL = document.getElementById("armL"), armLlow = document.getElementById("armLlow");
       var armR = document.getElementById("armR"), armRlow = document.getElementById("armRlow");
       var hair = document.getElementById("hair");
-      if (!legL) return { update: function(){} };
+      var figureEl = document.querySelector(".avatar-figure");
+      if (!legL) return { update: function(){}, getHandScreenY: function(){ return 0; } };
 
       var walkPhase = 0, prevP = 0;
       var cur = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, shL: 0, shR: 0, elL: 0, elR: 0, hairSway: 0 };
+      var handSVG = { x: 100, y: 138 };
+      var avTop = 0, avScale = 1;
+
+      function measure(){
+        if (!figureEl) return;
+        var r = figureEl.getBoundingClientRect();
+        avTop = r.top; avScale = r.height / 300;
+      }
+      measure();
+      window.addEventListener("resize", measure);
 
       function setJoint(el, x, y, deg){ el.setAttribute("transform", "translate(" + x + "," + y + ") rotate(" + deg.toFixed(2) + ")"); }
 
@@ -989,11 +999,11 @@
           var u = clamp((d - 0.3) / 0.5, 0, 1);
           t_shR = lerp(6, 150, ease(Math.min(u * 2.2, 1)));
           t_elR = 150 + (reduced ? 0 : Math.sin(now * 0.009) * 16);
-        } else if (!last && d >= 1 - PULL_W){
+        } else if (!last && d >= R0){
           // chapter turn: reach up and pull the next scene into view
-          var u2 = clamp((d - (1 - PULL_W)) / PULL_W, 0, 1);
-          var reach = ease(clamp(u2 / 0.4, 0, 1));
-          var pull = ease(clamp((u2 - 0.4) / 0.6, 0, 1));
+          var u2 = clamp((d - R0) / (R1 - R0), 0, 1);
+          var reach = ease(clamp(u2 / 0.35, 0, 1));
+          var pull = ease(clamp((u2 - 0.35) / 0.65, 0, 1));
           t_shR = lerp(8, 162, reach) - pull * 20;
           t_elR = lerp(4, 12, reach) + pull * 78;
         } else if (go > 0.02){
@@ -1024,30 +1034,54 @@
         setJoint(armL, -20, -92, cur.shL); setJoint(armLlow, 0, 44, cur.elL);
         setJoint(armR, 20, -92, cur.shR); setJoint(armRlow, 0, 44, cur.elR);
         if (hair) hair.setAttribute("transform", "translate(0,-98) skewX(" + cur.hairSway.toFixed(2) + ")");
+
+        var h = fkHand(100, 138, cur.shR, cur.elR, 44, 47); // shoulder abs = rig(80,230) + local(20,-92)
+        handSVG.x = h.x; handSVG.y = h.y;
       }
-      return { update: update };
+      function getHandScreenY(){ return avTop + handSVG.y * avScale; }
+      return { update: update, getHandScreenY: getHandScreenY };
     })();
+
+    function kenBurns(img, d, mx, my){
+      var life = clamp(d + 0.5, 0, 1);
+      var sc = 1 + life * 0.08, ty = -life * 22 + my * 8, tx = mx * 12;
+      img.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+    }
 
     function render(now){
       var c = p * (N - 1);
       mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
-      for (var i = 0; i < N; i++){
-        var d = c - i;
-        var a = sceneOpacity(d, i === N - 1);
-        var life = clamp(d + 0.5, 0, 1);
-        var sc = 1 + life * 0.08;
-        var ty = -life * 22 + my * 8;
-        var tx = mx * 12;
-        sceneImgs[i].style.opacity = a.toFixed(3);
-        sceneImgs[i].style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+
+      var ch = clamp(Math.floor(c), 0, N - 1);
+      var dch = c - ch;
+      if (p >= 1) { ch = N - 1; dch = 1; }
+      var chLast = ch === N - 1;
+
+      Avatar.update(c, now || 0, reduced); // pose first, so the hand position below reflects this frame
+
+      for (var i = 0; i < N; i++){ sceneImgs[i].style.opacity = "0"; sceneImgs[i].style.clipPath = "none"; }
+
+      sceneImgs[ch].style.opacity = "1"; sceneImgs[ch].style.zIndex = "1";
+      kenBurns(sceneImgs[ch], c - ch, mx, my);
+
+      if (!chLast){
+        var nextImg = sceneImgs[ch + 1];
+        nextImg.style.opacity = "1"; nextImg.style.zIndex = "2";
+        kenBurns(nextImg, c - (ch + 1), mx, my);
+
+        var vhPx = window.innerHeight, clipPx;
+        if (dch < R0) clipPx = 0;
+        else if (dch >= R1) clipPx = vhPx;
+        else clipPx = clamp(Avatar.getHandScreenY(), 0, vhPx);
+        nextImg.style.clipPath = "inset(0 0 " + Math.max(0, vhPx - clipPx).toFixed(1) + "px 0)";
       }
+
       for (var j = 0; j < panels.length; j++){
         var dj = c - j;
         var pa = ease(clamp(1 - Math.abs(dj) * 1.5, 0, 1));
         panels[j].style.opacity = pa.toFixed(3);
         panels[j].style.transform = "translate3d(0," + ((1 - pa) * 22).toFixed(1) + "px,0)";
       }
-      Avatar.update(c, now || 0, reduced);
       Sound.mood(Math.round(clamp(c, 0, N - 1)));
     }
 

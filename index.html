@@ -313,17 +313,19 @@
   }
 
   /* ---------- About ---------- */
-  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; padding-bottom:100px;}
+  .about-box{background:var(--bg-card); border:1px solid var(--border); border-radius:28px; padding:48px; margin-bottom:100px;}
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
   .about-grid p{color:var(--text-dim); font-size:15.5px; margin:0 0 18px;}
   .about-grid p b{color:var(--text); font-weight:700;}
-  .fact-card{background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:8px; overflow:hidden;}
+  .about-grid p:last-child{margin-bottom:0;}
+  .fact-card{background:var(--bg-card-2); border:1px solid var(--border); border-radius:18px; padding:8px; overflow:hidden;}
   .fact-photo{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 15%; border-radius:12px; display:block;}
   .fact-list{list-style:none;margin:0;padding:0;}
   .fact-list li{display:flex; justify-content:space-between; gap:12px; padding:14px 14px; border-bottom:1px solid var(--border); font-size:13.5px;}
   .fact-list li:last-child{border-bottom:none;}
   .fact-k{color:var(--text-faint); font-weight:700;}
   .fact-v{color:var(--text); text-align:right; font-weight:600;}
-  @media (max-width:700px){ .about-grid{grid-template-columns:1fr; gap:32px;} }
+  @media (max-width:700px){ .about-box{padding:28px;} .about-grid{grid-template-columns:1fr; gap:32px;} }
 
   /* ---------- Experience ---------- */
   .xp-block{padding-bottom:100px; position:relative; display:flex; flex-direction:column; gap:20px;}
@@ -533,22 +535,24 @@
   <!-- About -->
   <section id="about">
     <div class="kicker">About me</div>
-    <div class="about-grid reveal">
-      <div>
-        <p>I work at the layer between research-grade LLM techniques and software people actually rely on. At <b>SecureEdge</b> I'm an AI Engineer building the AI layer of a Java-based Loan Origination and Management System: applicant verification, repayment reminders and collections.</p>
-        <p>Before that, I spent a year at <b>Zenalyst.ai</b> as the sole engineer behind ZenLegal, a legal-tech platform that generates and reconciles property sale deeds for a real-estate enterprise client, and built the company's core AI platform: <b>MCP-based agent orchestration</b> across Postgres, Snowflake, Outlook and Zoho, deterministic grounding checks for financial outputs, and an evaluation harness (deepeval + Langfuse) that treats LLM correctness like a test suite, not a vibe.</p>
-        <p>Outside work, I completed a major in <b>Artificial Intelligence</b> at IIT Ropar and I'm studying <b>Data Science &amp; Programming</b> at IIT Madras, and build smaller systems (face-authentication, parking management, retail analytics) to keep my fundamentals sharp.</p>
-      </div>
-      <div class="fact-card">
-        <img class="fact-photo" src="img/ananya-headshot.jpg" alt="Ananya Mishra">
-        <ul class="fact-list">
-          <li><span class="fact-k">ROLE</span><span class="fact-v">AI Engineer · SecureEdge</span></li>
-          <li><span class="fact-k">FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
-          <li><span class="fact-k">LANGUAGES</span><span class="fact-v">Python · TS · SQL · C++</span></li>
-          <li><span class="fact-k">LOCATION</span><span class="fact-v">India</span></li>
-          <li><span class="fact-k">EDUCATION</span><span class="fact-v">IIT Ropar · IIT Madras</span></li>
-          <li><span class="fact-k">EMAIL</span><span class="fact-v">ananyaa.mishra02@gmail.com</span></li>
-        </ul>
+    <div class="about-box reveal">
+      <div class="about-grid">
+        <div>
+          <p>I work at the layer between research-grade LLM techniques and software people actually rely on. At <b>SecureEdge</b> I'm an AI Engineer building the AI layer of a Java-based Loan Origination and Management System: applicant verification, repayment reminders and collections.</p>
+          <p>Before that, I spent a year at <b>Zenalyst.ai</b> as the sole engineer behind ZenLegal, a legal-tech platform that generates and reconciles property sale deeds for a real-estate enterprise client, and built the company's core AI platform: <b>MCP-based agent orchestration</b> across Postgres, Snowflake, Outlook and Zoho, deterministic grounding checks for financial outputs, and an evaluation harness (deepeval + Langfuse) that treats LLM correctness like a test suite, not a vibe.</p>
+          <p>Outside work, I completed a major in <b>Artificial Intelligence</b> at IIT Ropar and I'm studying <b>Data Science &amp; Programming</b> at IIT Madras, and build smaller systems (face-authentication, parking management, retail analytics) to keep my fundamentals sharp.</p>
+        </div>
+        <div class="fact-card">
+          <img class="fact-photo" src="img/ananya-headshot.jpg" alt="Ananya Mishra">
+          <ul class="fact-list">
+            <li><span class="fact-k">ROLE</span><span class="fact-v">AI Engineer · SecureEdge</span></li>
+            <li><span class="fact-k">FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
+            <li><span class="fact-k">LANGUAGES</span><span class="fact-v">Python · TS · SQL · C++</span></li>
+            <li><span class="fact-k">LOCATION</span><span class="fact-v">India</span></li>
+            <li><span class="fact-k">EDUCATION</span><span class="fact-v">IIT Ropar · IIT Madras</span></li>
+            <li><span class="fact-k">EMAIL</span><span class="fact-v">ananyaa.mishra02@gmail.com</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -586,20 +590,6 @@
         <div class="xp-stack">Java · LLMs · Loan Origination &amp; Management Systems</div>
         <ul class="bullets">
           <li>Building the <b>AI layer</b> of SecureEdge's Loan Origination and Management System (LOS/LMS): applicant verification, repayment reminders and collections for a Java-based lending platform.</li>
-        </ul>
-      </div>
-
-      <div class="xp-card">
-        <div class="xp-head">
-          <div class="xp-role"><span class="co">Independent project</span> · Cash management platform</div>
-          <div class="xp-when">Ongoing</div>
-        </div>
-        <div class="xp-stack">Go · React · PostgreSQL · multi-tenant · building in public</div>
-        <ul class="bullets">
-          <li>Co-building a cash management product for growing businesses: a Go/React/PostgreSQL platform with tenant data isolation enforced at the database level, not just the application layer.</li>
-          <li>Built a decimal-exact formula engine for financial calculations, avoiding floating-point rounding errors in money math.</li>
-          <li>Built a parser that turns inconsistent real-world bank statement narrations into structured payment data: method, reference and counterparty.</li>
-          <li>Designed currency and locale handling (₹, lakhs/crores, UPI, NEFT, GSTIN) as configuration, so expansion beyond India doesn't mean rebuilding the core.</li>
         </ul>
       </div>
 

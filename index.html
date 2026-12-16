@@ -108,6 +108,7 @@
   .nav-links a:hover{color:var(--text); background:rgba(244,239,230,0.06);}
   .nav-links a.active{color:var(--amber); background:var(--amber-soft);}
   .nav-ctas{display:flex; align-items:center; gap:8px;}
+  .btn-sound{background:transparent; cursor:pointer; appearance:none; font-family:inherit;}
   .nav-pill{
     font-family:var(--font-body);
     font-weight:700;
@@ -305,9 +306,9 @@
     width:100%; height:100%;
     object-fit:cover;
     opacity:0;
-    transition:opacity 1s ease;
+    will-change:opacity, transform;
+    transform-origin:center center;
   }
-  .scene-img.active{opacity:1;}
   .scene-sticky::after{
     content:"";
     position:absolute; inset:0;
@@ -483,6 +484,7 @@
       <li><a href="#education">Education</a></li>
     </ul>
     <div class="nav-ctas">
+      <button class="nav-pill btn-sound" id="soundBtn" type="button" aria-pressed="false">🔈 Sound off</button>
       <a class="nav-pill" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub</a>
       <a class="nav-cta" href="mailto:ananyaa.mishra02@gmail.com">Say hello</a>
     </div>
@@ -817,17 +819,110 @@
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => spy.observe(s));
 
-  const scenePanels = document.querySelectorAll('.scene-panel');
-  const sceneImgs = document.querySelectorAll('.scene-img');
-  const sceneSpy = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const n = entry.target.getAttribute('data-panel');
-        sceneImgs.forEach(img => img.classList.toggle('active', img.getAttribute('data-scene') === n));
+  (function(){
+    function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }
+    function ease(t){ return t * t * (3 - 2 * t); }
+
+    var wrap = document.querySelector('.journey-wrap');
+    var sceneImgs = Array.prototype.slice.call(document.querySelectorAll('.scene-img'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.scene-panel'));
+    var N = sceneImgs.length;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia('(pointer: coarse)').matches;
+    var target = 0, p = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+
+    // ---- ambient sound: filtered noise + a soft pad, mixed differently per chapter ----
+    var Sound = (function(){
+      var ctx, master, filt, noiseGain, padGain, on = false;
+      var btn = document.getElementById('soundBtn');
+      var MOOD = [
+        { cut: 1500, pad: 0.015 },  // horizon: open air
+        { cut: 2200, pad: 0.03 },   // city light: brighter
+        { cut: 900,  pad: 0.02 },   // Vidhana Soudha: grand, hushed
+        { cut: 3200, pad: 0.01 },   // storm: windy hiss
+        { cut: 700,  pad: 0.045 }   // rainbow: warm, settled
+      ];
+      function noiseBuffer(){
+        var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        return buf;
       }
-    });
-  }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
-  scenePanels.forEach(p => sceneSpy.observe(p));
+      function build(){
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        var src = ctx.createBufferSource(); src.buffer = noiseBuffer(); src.loop = true;
+        filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 1500; filt.Q.value = 0.4;
+        noiseGain = ctx.createGain(); noiseGain.gain.value = 0.35;
+        src.connect(filt); filt.connect(noiseGain); noiseGain.connect(master); src.start();
+        var pad = ctx.createOscillator(); pad.type = "sine"; pad.frequency.value = 196;
+        var pad2 = ctx.createOscillator(); pad2.type = "sine"; pad2.frequency.value = 294;
+        padGain = ctx.createGain(); padGain.gain.value = 0;
+        pad.connect(padGain); pad2.connect(padGain); padGain.connect(master); pad.start(); pad2.start();
+      }
+      function mood(i){
+        if (!ctx) return;
+        var m = MOOD[clamp(i, 0, MOOD.length - 1)], t = ctx.currentTime;
+        filt.frequency.cancelScheduledValues(t); filt.frequency.setTargetAtTime(m.cut, t, 1.1);
+        padGain.gain.cancelScheduledValues(t); padGain.gain.setTargetAtTime(m.pad, t, 1.1);
+      }
+      function set(v){
+        on = v;
+        if (v && !ctx) build();
+        if (ctx) { if (v) ctx.resume(); master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.35); }
+        if (btn) { btn.setAttribute("aria-pressed", v ? "true" : "false"); btn.textContent = v ? "🔊 Sound on" : "🔈 Sound off"; }
+        try { localStorage.setItem("ananya_sound", v ? "1" : "0"); } catch (e) {}
+      }
+      if (btn) btn.addEventListener("click", function(){ set(!on); });
+      return { mood: mood };
+    })();
+
+    function readScroll(){
+      if (!wrap) return;
+      var total = wrap.offsetHeight - window.innerHeight;
+      var scrolled = -wrap.getBoundingClientRect().top;
+      target = clamp(total > 0 ? scrolled / total : 0, 0, 1);
+    }
+
+    if (!coarse && !reduced){
+      window.addEventListener("pointermove", function(e){
+        tmx = (e.clientX / window.innerWidth - 0.5) * 2;
+        tmy = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+    }
+
+    function render(){
+      var c = p * (N - 1);
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      for (var i = 0; i < N; i++){
+        var d = c - i;
+        var a = clamp(1 - Math.abs(d), 0, 1);
+        var life = clamp(d + 0.5, 0, 1);
+        var sc = 1 + life * 0.08;
+        var ty = -life * 22 + my * 8;
+        var tx = mx * 12;
+        sceneImgs[i].style.opacity = a.toFixed(3);
+        sceneImgs[i].style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+      }
+      for (var j = 0; j < panels.length; j++){
+        var dj = c - j;
+        var pa = ease(clamp(1 - Math.abs(dj) * 1.5, 0, 1));
+        panels[j].style.opacity = pa.toFixed(3);
+        panels[j].style.transform = "translate3d(0," + ((1 - pa) * 22).toFixed(1) + "px,0)";
+      }
+      Sound.mood(Math.round(clamp(c, 0, N - 1)));
+    }
+
+    function tick(){
+      p += (target - p) * (reduced ? 1 : 0.09);
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", readScroll);
+    readScroll();
+    requestAnimationFrame(tick);
+  })();
 
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

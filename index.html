@@ -241,10 +241,12 @@
       var(--bg-card);
     box-shadow:0 24px 60px rgba(0,0,0,0.45);
   }
-  .avatar-stage iframe{
+  .avatar-stage iframe, .avatar-stage img{
     width:100%; height:100%;
     border:none;
     background:transparent;
+    object-fit:cover;
+    object-position:center 20%;
   }
   .avatar-emoji{
     position:absolute;
@@ -507,14 +509,8 @@
       </div>
       <div>
         <div class="avatar-stage">
-          <iframe title="Ready Player Me female character" loading="lazy"
-            frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"
-            allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking
-            execution-while-out-of-viewport execution-while-not-rendered web-share
-            src="https://sketchfab.com/models/f2791ae3c40c4920a158f96c7dc46f53/embed?autostart=0&ui_theme=dark">
-          </iframe>
+          <img src="img/ananya-headshot.jpg" alt="Ananya Mishra">
         </div>
-        <p class="avatar-credit">3D avatar: <a href="https://sketchfab.com/3d-models/ready-player-me-female-character-f2791ae3c40c4920a158f96c7dc46f53" target="_blank" rel="noopener">"Ready Player Me female character"</a> by <a href="https://sketchfab.com/readyplayerme" target="_blank" rel="noopener">Ready Player Me</a>, via Sketchfab (CC BY-NC)</p>
       </div>
     </div>
 

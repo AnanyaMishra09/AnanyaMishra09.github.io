@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Portfolio site for Ananya Mishra, an AI/ML engineer building GenAI, RAG and agentic systems. Dark cinematic hero with an interactive embedded 3D avatar, bold rounded display type, warm amber accent and a floating pill navigation bar. Shows her work at Zenalyst.ai, real GitHub projects like FaceAuth, technical skills and IIT education in colorful dark cards. Resembles a modern founder/engineer landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #0E0C11;
@@ -27,9 +27,9 @@
     --coral-soft: rgba(255,107,129,0.12);
     --teal: #3FD6C0;
     --teal-soft: rgba(63,214,192,0.12);
-    --font-display: 'Sora', sans-serif;
-    --font-body: 'Manrope', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Sans', sans-serif;
     color-scheme: dark;
     /* layout: dark cinematic single-theme, floating pill nav, hero w/ embedded 3D avatar + spotlight glow, colorful dark cards elsewhere */
   }
@@ -289,6 +289,63 @@
   .stat-label{font-size:12.5px; color:var(--text-dim); line-height:1.4; font-weight:600;}
   @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);} }
 
+  /* ---------- Scene journey ---------- */
+  .journey{padding:0; margin-top:120px;}
+  .journey-wrap{position:relative;}
+  .scene-sticky{
+    position:sticky; top:0;
+    height:100vh; width:100%;
+    overflow:hidden;
+    z-index:0;
+  }
+  .scene-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s ease;
+  }
+  .scene-img.active{opacity:1;}
+  .scene-sticky::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(14,12,17,0.92) 0%, rgba(14,12,17,0.55) 45%, rgba(14,12,17,0.25) 75%, rgba(14,12,17,0.55) 100%);
+    z-index:1;
+  }
+  .scene-track{position:relative; z-index:2; margin-top:-100vh;}
+  .scene-panel{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:0 28px;
+  }
+  .scene-panel-inner{max-width:460px;}
+  .scene-kicker{
+    font-family:var(--font-mono);
+    font-size:12px; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:16px;
+  }
+  .scene-heading{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(26px,3.6vw,38px);
+    line-height:1.12;
+    margin:0 0 16px;
+    color:#fff;
+    text-wrap:balance;
+  }
+  .scene-sub{
+    font-size:15.5px;
+    color:rgba(244,239,230,0.78);
+    margin:0 0 28px;
+    max-width:42ch;
+  }
+  @media (max-width:700px){
+    .scene-panel-inner{max-width:100%;}
+  }
+
   /* ---------- About ---------- */
   .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; padding-bottom:100px;}
   .about-grid p{color:var(--text-dim); font-size:15.5px; margin:0 0 18px;}
@@ -477,6 +534,61 @@
       <div class="stat">
         <span class="stat-num">550K+</span>
         <span class="stat-label">📊 transaction records analyzed for segmentation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene journey -->
+  <section class="journey" id="journey">
+    <div class="journey-wrap">
+      <div class="scene-sticky">
+        <img class="scene-img active" data-scene="1" src="img/scene-1-horizon.jpg" alt="Sunset horizon seen from a plane window">
+        <img class="scene-img" data-scene="2" src="img/scene-2-building.jpg" alt="A building in golden hour light">
+        <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
+        <img class="scene-img" data-scene="4" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
+        <img class="scene-img" data-scene="5" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+      </div>
+      <div class="scene-track">
+        <div class="scene-panel" data-panel="1">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">Where it starts</div>
+            <h3 class="scene-heading">Most of my best ideas happen somewhere between a laptop and a layover.</h3>
+            <p class="scene-sub">I'm curious by default — about how a model fails, why a pipeline is slow, what a user actually needed instead of what they asked for. That's the thread through everything below.</p>
+            <a class="btn btn-ghost" href="#about" style="border-color:#fff;color:#fff;">Read my story</a>
+          </div>
+        </div>
+        <div class="scene-panel" data-panel="2">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">What I ship</div>
+            <h3 class="scene-heading">Agents that run inside real software, not just notebooks.</h3>
+            <p class="scene-sub">ZenLegal went from a blank repo to production for a real enterprise client, with me as the only engineer on it — the templating, the reconciliation engine, the auth, the deploy.</p>
+            <a class="btn btn-ghost" href="#experience" style="border-color:#fff;color:#fff;">See the work</a>
+          </div>
+        </div>
+        <div class="scene-panel" data-panel="3">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">Scale</div>
+            <h3 class="scene-heading">Built for people who never see the model, just the outcome.</h3>
+            <p class="scene-sub">Production users don't care about your architecture diagram. They care that the deed reconciled correctly and the dashboard loaded fast. I design backward from that.</p>
+            <a class="btn btn-ghost" href="#projects" style="border-color:#fff;color:#fff;">View projects</a>
+          </div>
+        </div>
+        <div class="scene-panel" data-panel="4">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">How I work</div>
+            <h3 class="scene-heading">I'd rather fix the root cause than patch the symptom.</h3>
+            <p class="scene-sub">Grounding checks, golden datasets, regression suites before rollback — the boring evaluation work is what made a ~80% hallucination cut stick instead of regressing next sprint.</p>
+            <a class="btn btn-ghost" href="#skills" style="border-color:#fff;color:#fff;">My stack</a>
+          </div>
+        </div>
+        <div class="scene-panel" data-panel="5">
+          <div class="scene-panel-inner">
+            <div class="scene-kicker">What's next</div>
+            <h3 class="scene-heading">Building something with agents? Let's talk.</h3>
+            <p class="scene-sub">Open to conversations about GenAI systems, RAG pipelines and agentic products — or just a good engineering problem.</p>
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -708,6 +820,18 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => spy.observe(s));
+
+  const scenePanels = document.querySelectorAll('.scene-panel');
+  const sceneImgs = document.querySelectorAll('.scene-img');
+  const sceneSpy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const n = entry.target.getAttribute('data-panel');
+        sceneImgs.forEach(img => img.classList.toggle('active', img.getAttribute('data-scene') === n));
+      }
+    });
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+  scenePanels.forEach(p => sceneSpy.observe(p));
 
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

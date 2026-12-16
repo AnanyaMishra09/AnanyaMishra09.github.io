@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ananya Mishra · AI/ML Engineer</title>
-<meta name="claude:search" content="Portfolio site for Ananya Mishra, an AI/ML engineer building GenAI, RAG and agentic systems. Dark cinematic theme with a scroll-driven photo journey, bold display type, a single warm amber accent and a floating pill navigation bar. Shows her work at Zenalyst.ai, real GitHub projects like FaceAuth, technical skills and IIT education. Resembles a modern founder/engineer landing page.">
+<meta name="claude:search" content="Portfolio site for Ananya Mishra, an AI/ML engineer building GenAI, RAG and agentic systems. Dark cinematic theme with a scroll-driven photo journey, bold display type, a single warm amber accent and a floating pill navigation bar. Shows her current work at SecureEdge, prior work at Zenalyst.ai, real GitHub projects like FaceAuth, technical skills and IIT education. Resembles a modern founder/engineer landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -326,7 +326,7 @@
   @media (max-width:700px){ .about-grid{grid-template-columns:1fr; gap:32px;} }
 
   /* ---------- Experience ---------- */
-  .xp-block{padding-bottom:100px; position:relative;}
+  .xp-block{padding-bottom:100px; position:relative; display:flex; flex-direction:column; gap:20px;}
   .xp-card{
     background:var(--bg-card);
     border:1px solid var(--border);
@@ -455,7 +455,7 @@
     <div class="wrap hero-inner">
       <div class="hero-kicker">AI/ML Engineer · GenAI · RAG · Agents</div>
       <h1 class="hero-title">Ananya Mishra</h1>
-      <p class="hero-sub">I build the agent systems most people only prototype, then make them survive production, real data, and users who don't care how clever the model is. Currently at <b>Zenalyst.ai</b>; completed a major in AI at <b>IIT Ropar</b> and studying Data Science at <b>IIT Madras</b>.</p>
+      <p class="hero-sub">I build the agent systems most people only prototype, then make them survive production, real data, and users who don't care how clever the model is. Currently an AI Engineer at <b>SecureEdge</b>, after a year building Zenalyst.ai's core AI platform. Completed a major in AI at <b>IIT Ropar</b> and studying Data Science at <b>IIT Madras</b>.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">See the work</a>
         <a class="btn btn-ghost" href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener">GitHub ↗</a>
@@ -535,14 +535,14 @@
     <div class="kicker">About me</div>
     <div class="about-grid reveal">
       <div>
-        <p>I work at the layer between research-grade LLM techniques and software people actually rely on. At <b>Zenalyst.ai</b> I've been the sole engineer behind ZenLegal, a legal-tech platform that generates and reconciles property sale deeds for a real-estate enterprise client, built end to end, from the Jinja2 templating engine to the Dockerized production stack behind it.</p>
-        <p>In parallel, I've built the company's core AI platform: <b>MCP-based agent orchestration</b> across Postgres, Snowflake, Outlook and Zoho, deterministic grounding checks for financial outputs, and an evaluation harness (deepeval + Langfuse) that treats LLM correctness like a test suite, not a vibe.</p>
+        <p>I work at the layer between research-grade LLM techniques and software people actually rely on. At <b>SecureEdge</b> I'm an AI Engineer building the AI layer of a Java-based Loan Origination and Management System: applicant verification, repayment reminders and collections.</p>
+        <p>Before that, I spent a year at <b>Zenalyst.ai</b> as the sole engineer behind ZenLegal, a legal-tech platform that generates and reconciles property sale deeds for a real-estate enterprise client, and built the company's core AI platform: <b>MCP-based agent orchestration</b> across Postgres, Snowflake, Outlook and Zoho, deterministic grounding checks for financial outputs, and an evaluation harness (deepeval + Langfuse) that treats LLM correctness like a test suite, not a vibe.</p>
         <p>Outside work, I completed a major in <b>Artificial Intelligence</b> at IIT Ropar and I'm studying <b>Data Science &amp; Programming</b> at IIT Madras, and build smaller systems (face-authentication, parking management, retail analytics) to keep my fundamentals sharp.</p>
       </div>
       <div class="fact-card">
         <img class="fact-photo" src="img/ananya-headshot.jpg" alt="Ananya Mishra">
         <ul class="fact-list">
-          <li><span class="fact-k">ROLE</span><span class="fact-v">AI/ML Engineer, Zenalyst.ai</span></li>
+          <li><span class="fact-k">ROLE</span><span class="fact-v">AI Engineer · SecureEdge</span></li>
           <li><span class="fact-k">FOCUS</span><span class="fact-v">GenAI · RAG · Agents</span></li>
           <li><span class="fact-k">LANGUAGES</span><span class="fact-v">Python · TS · SQL · C++</span></li>
           <li><span class="fact-k">LOCATION</span><span class="fact-v">India</span></li>
@@ -575,13 +575,24 @@
   <!-- Experience -->
   <section id="experience">
     <div class="kicker">Work experience</div>
-    <h2 class="heading">A year building production AI systems, not demos.</h2>
+    <h2 class="heading">Production AI systems, not demos.</h2>
 
     <div class="xp-block reveal">
       <div class="xp-card">
         <div class="xp-head">
+          <div class="xp-role"><span class="co">SecureEdge Private Limited</span> · Software Development Engineer 1, AI Engineer</div>
+          <div class="xp-when">Nov 2026 – Present</div>
+        </div>
+        <div class="xp-stack">Java · LLMs · Loan Origination &amp; Management Systems</div>
+        <ul class="bullets">
+          <li>Building the <b>AI layer</b> of SecureEdge's Loan Origination and Management System (LOS/LMS): applicant verification, repayment reminders and collections for a Java-based lending platform.</li>
+        </ul>
+      </div>
+
+      <div class="xp-card">
+        <div class="xp-head">
           <div class="xp-role"><span class="co">Zenalyst.ai</span> · AI/ML Engineer</div>
-          <div class="xp-when">Sept 2025 – Present · 1y 2m</div>
+          <div class="xp-when">Sept 2025 – Oct 2026 · 1y 2m</div>
         </div>
         <div class="xp-stack">Python · FastAPI · LLMs · RAG · MCP · Langfuse</div>
 

@@ -325,6 +325,17 @@
   }
   .avatar-figure svg{display:block; height:100%; width:auto; overflow:visible;}
   @media (max-width:700px){ .avatar-figure{height:32vh; bottom:3%;} }
+  .blind-cord{
+    position:absolute; top:0; width:2px;
+    background:linear-gradient(180deg, rgba(242,161,84,0.85), rgba(242,161,84,0.25));
+    z-index:4; opacity:0; pointer-events:none;
+  }
+  .blind-rail{
+    position:absolute; left:0; right:0; height:5px;
+    background:linear-gradient(180deg, #F2A154, #B9712C);
+    box-shadow:0 3px 14px rgba(242,161,84,0.5), 0 0 0 1px rgba(14,12,17,0.4);
+    z-index:4; opacity:0; pointer-events:none;
+  }
   .scene-track{position:relative; z-index:3; margin-top:-100vh;}
   .scene-panel{
     min-height:100vh;
@@ -555,6 +566,9 @@
         <img class="scene-img" data-scene="3" src="img/scene-3-vidhanasoudha.jpg" alt="Vidhana Soudha, Bengaluru, with visitors">
         <img class="scene-img" data-scene="4" src="img/scene-4-storm.jpg" alt="Dramatic storm clouds at dusk over a city">
         <img class="scene-img" data-scene="5" src="img/scene-5-rainbow.jpg" alt="A double rainbow over rooftops">
+
+        <div class="blind-cord" id="blindCord" aria-hidden="true"></div>
+        <div class="blind-rail" id="blindRail" aria-hidden="true"></div>
 
         <div class="avatar-figure" aria-hidden="true">
           <svg id="avatarRig" viewBox="0 0 160 300">
@@ -891,6 +905,7 @@
     var wrap = document.querySelector('.journey-wrap');
     var sceneImgs = Array.prototype.slice.call(document.querySelectorAll('.scene-img'));
     var panels = Array.prototype.slice.call(document.querySelectorAll('.scene-panel'));
+    var blindRail = document.getElementById('blindRail'), blindCord = document.getElementById('blindCord');
     var N = sceneImgs.length;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -964,17 +979,25 @@
       var armR = document.getElementById("armR"), armRlow = document.getElementById("armRlow");
       var hair = document.getElementById("hair");
       var figureEl = document.querySelector(".avatar-figure");
-      if (!legL) return { update: function(){}, getHandScreenY: function(){ return 0; } };
+      if (!legL) return { update: function(){}, getHandScreenY: function(){ return 0; }, getHandScreenX: function(){ return 0; } };
 
       var walkPhase = 0, prevP = 0;
       var cur = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, shL: 0, shR: 0, elL: 0, elR: 0, hairSway: 0 };
       var handSVG = { x: 100, y: 138 };
-      var avTop = 0, avScale = 1;
+      var avTop = 0, avLeft = 0, avScale = 1;
 
+      // the figure sits inside the 100vh sticky stage at a fixed CSS height/bottom offset, so its
+      // on-screen box is computed from the viewport directly -- a getBoundingClientRect() here would
+      // reflect wherever the (position:sticky) stage happened to be scrolled to at measure time, not
+      // the "stuck" position it actually holds for the whole time the user is scrolling through it.
       function measure(){
-        if (!figureEl) return;
-        var r = figureEl.getBoundingClientRect();
-        avTop = r.top; avScale = r.height / 300;
+        var vh = window.innerHeight, vw = window.innerWidth;
+        var mobile = vw <= 700;
+        var heightPx = (mobile ? 0.32 : 0.46) * vh;
+        var bottomPx = (mobile ? 0.03 : 0.04) * vh;
+        avTop = vh - bottomPx - heightPx;
+        avScale = heightPx / 300;
+        avLeft = vw / 2 - 80 * avScale;
       }
       measure();
       window.addEventListener("resize", measure);
@@ -1039,7 +1062,8 @@
         handSVG.x = h.x; handSVG.y = h.y;
       }
       function getHandScreenY(){ return avTop + handSVG.y * avScale; }
-      return { update: update, getHandScreenY: getHandScreenY };
+      function getHandScreenX(){ return avLeft + handSVG.x * avScale; }
+      return { update: update, getHandScreenY: getHandScreenY, getHandScreenX: getHandScreenX };
     })();
 
     function kenBurns(img, d, mx, my){
@@ -1064,6 +1088,9 @@
       sceneImgs[ch].style.opacity = "1"; sceneImgs[ch].style.zIndex = "1";
       kenBurns(sceneImgs[ch], c - ch, mx, my);
 
+      if (blindRail) blindRail.style.opacity = "0";
+      if (blindCord) blindCord.style.opacity = "0";
+
       if (!chLast){
         var nextImg = sceneImgs[ch + 1];
         nextImg.style.opacity = "1"; nextImg.style.zIndex = "2";
@@ -1074,6 +1101,14 @@
         else if (dch >= R1) clipPx = vhPx;
         else clipPx = clamp(Avatar.getHandScreenY(), 0, vhPx);
         nextImg.style.clipPath = "inset(0 0 " + Math.max(0, vhPx - clipPx).toFixed(1) + "px 0)";
+
+        // the cord and rail make the reveal read as "she is pulling a window blind down",
+        // driven by the exact same hand position as the clip above, so they can't drift apart
+        if (dch >= R0 && dch < R1){
+          var hy = clamp(Avatar.getHandScreenY(), 0, vhPx), hx = Avatar.getHandScreenX();
+          if (blindRail){ blindRail.style.opacity = "1"; blindRail.style.top = hy.toFixed(1) + "px"; }
+          if (blindCord){ blindCord.style.opacity = "1"; blindCord.style.left = hx.toFixed(1) + "px"; blindCord.style.height = hy.toFixed(1) + "px"; }
+        }
       }
 
       for (var j = 0; j < panels.length; j++){

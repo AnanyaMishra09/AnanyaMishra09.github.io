@@ -822,43 +822,67 @@
 
     // ---- ambient sound: filtered noise + a soft pad, mixed differently per chapter ----
     var Sound = (function(){
-      var ctx, master, filt, noiseGain, padGain, on = false;
+      // generative ambient pad + a soft wandering pentatonic melody, all synthesised in
+      // the browser: an original I-vi-IV-V chord cycle, no sampled or copyrighted audio.
+      var ctx, master, filt, delay, feedback, on = false, density = 0.5;
       var btn = document.getElementById('soundBtn');
       var MOOD = [
-        { cut: 1400, pad: 0.02 },   // park path: quiet, woodsy
-        { cut: 2200, pad: 0.03 },   // city light: brighter
-        { cut: 900,  pad: 0.02 },   // Vidhana Soudha: grand, hushed
-        { cut: 1200, pad: 0.025 },  // gazebo: airy green
-        { cut: 3200, pad: 0.01 },   // storm: windy hiss
-        { cut: 700,  pad: 0.045 }   // rainbow: warm, settled
+        { bright: 900,  density: 0.45 },  // park path: soft, soft, soft
+        { bright: 1600, density: 0.65 },  // city light: brighter, busier
+        { bright: 650,  density: 0.35 },  // Vidhana Soudha: grand, hushed
+        { bright: 1100, density: 0.55 },  // gazebo: airy green
+        { bright: 2000, density: 0.75 },  // storm: alert, shimmering
+        { bright: 1300, density: 0.5 }    // rainbow: warm, settled
       ];
-      function noiseBuffer(){
-        var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-        return buf;
+      var SCALE = [261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,784.00]; // C major pentatonic
+      var CHORDS = [
+        [261.63,329.63,392.00], // C
+        [220.00,261.63,329.63], // Am
+        [174.61,220.00,261.63], // F
+        [196.00,246.94,293.66]  // G
+      ];
+      function playChord(idx){
+        var chord = CHORDS[idx % CHORDS.length], t = ctx.currentTime;
+        var g = ctx.createGain(); g.gain.value = 0; g.connect(filt); g.connect(delay);
+        chord.forEach(function(freq){
+          var o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+          var o2 = ctx.createOscillator(); o2.type = "triangle"; o2.frequency.value = freq / 2;
+          o1.connect(g); o2.connect(g); o1.start(t); o2.start(t); o1.stop(t + 9); o2.stop(t + 9);
+        });
+        g.gain.setTargetAtTime(0.09, t, 2.2);
+        g.gain.setTargetAtTime(0, t + 5.5, 2.2);
+        setTimeout(function(){ playChord(idx + 1); }, 8000);
+      }
+      function playNote(){
+        var t = ctx.currentTime, freq = SCALE[Math.floor(Math.random() * SCALE.length)];
+        var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = freq;
+        var g = ctx.createGain(); g.gain.value = 0;
+        o.connect(g); g.connect(filt); g.connect(delay); o.start(t);
+        g.gain.setTargetAtTime(0.045, t, 0.05);
+        g.gain.setTargetAtTime(0, t + 0.3, 0.55);
+        o.stop(t + 3);
+        setTimeout(playNote, (700 + Math.random() * 900) / density);
       }
       function build(){
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-        var src = ctx.createBufferSource(); src.buffer = noiseBuffer(); src.loop = true;
-        filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 1500; filt.Q.value = 0.4;
-        noiseGain = ctx.createGain(); noiseGain.gain.value = 0.35;
-        src.connect(filt); filt.connect(noiseGain); noiseGain.connect(master); src.start();
-        var pad = ctx.createOscillator(); pad.type = "sine"; pad.frequency.value = 196;
-        var pad2 = ctx.createOscillator(); pad2.type = "sine"; pad2.frequency.value = 294;
-        padGain = ctx.createGain(); padGain.gain.value = 0;
-        pad.connect(padGain); pad2.connect(padGain); padGain.connect(master); pad.start(); pad2.start();
+        filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 1200; filt.Q.value = 0.3;
+        filt.connect(master);
+        delay = ctx.createDelay(1.2); delay.delayTime.value = 0.45;
+        feedback = ctx.createGain(); feedback.gain.value = 0.26;
+        delay.connect(feedback); feedback.connect(delay); delay.connect(master);
+        playChord(0); playNote();
       }
       function mood(i){
         if (!ctx) return;
         var m = MOOD[clamp(i, 0, MOOD.length - 1)], t = ctx.currentTime;
-        filt.frequency.cancelScheduledValues(t); filt.frequency.setTargetAtTime(m.cut, t, 1.1);
-        padGain.gain.cancelScheduledValues(t); padGain.gain.setTargetAtTime(m.pad, t, 1.1);
+        filt.frequency.cancelScheduledValues(t); filt.frequency.setTargetAtTime(m.bright, t, 1.4);
+        density = m.density;
       }
       function set(v){
         on = v;
         if (v && !ctx) build();
-        if (ctx) { if (v) ctx.resume(); master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.35); }
+        if (ctx) { if (v) ctx.resume(); master.gain.setTargetAtTime(v ? 0.8 : 0, ctx.currentTime, 0.6); }
         if (btn) { btn.setAttribute("aria-pressed", v ? "true" : "false"); btn.textContent = v ? "Sound on" : "Sound off"; }
         try { localStorage.setItem("ananya_sound", v ? "1" : "0"); } catch (e) {}
       }

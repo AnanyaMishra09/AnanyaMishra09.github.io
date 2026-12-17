@@ -129,6 +129,50 @@
     transition:transform .15s, background .2s;
   }
   .nav-cta:hover{background:#ffb169; transform:translateY(-1px);}
+  .nav-say{position:relative;}
+  .nav-say-menu{
+    position:absolute;
+    top:calc(100% + 10px);
+    right:0;
+    min-width:240px;
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:8px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    box-shadow:0 16px 36px rgba(0,0,0,0.4);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-6px);
+    transition:opacity .15s, transform .15s, visibility .15s;
+    z-index:60;
+  }
+  .nav-say.open .nav-say-menu{opacity:1; visibility:visible; transform:translateY(0);}
+  .nav-say-menu a{
+    display:block;
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    color:var(--text);
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:13.5px;
+    transition:background .15s;
+  }
+  .nav-say-menu a:hover{background:var(--amber-soft); color:var(--amber);}
+  .nav-say-menu .say-divider{height:1px; background:var(--border); margin:4px 6px;}
+  .nav-say-menu .say-label{
+    padding:8px 14px 2px;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .nav-say-menu .say-sub{font-size:12px; font-weight:600; color:var(--text-dim); display:block;}
   @media (max-width:760px){
     .nav-links{display:none;}
   }
@@ -437,7 +481,17 @@
     <div class="nav-ctas">
       <button class="nav-pill btn-sound" id="soundBtn" type="button" aria-pressed="false">Sound off</button>
       <a class="nav-pill" href="files/Ananya-Mishra-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="nav-cta" href="mailto:ananyaa.mishra02@gmail.com">Say hello</a>
+      <div class="nav-say" id="navSay">
+        <button class="nav-cta" id="sayHelloBtn" type="button" aria-haspopup="true" aria-expanded="false">Say hello</button>
+        <div class="nav-say-menu" id="sayHelloMenu" role="menu">
+          <a href="https://www.linkedin.com/in/ananya-mishra-ba0094314/" target="_blank" rel="noopener" role="menuitem">LinkedIn</a>
+          <a href="https://github.com/AnanyaMishra09" target="_blank" rel="noopener" role="menuitem">GitHub</a>
+          <div class="say-divider"></div>
+          <span class="say-label">Contact</span>
+          <a href="tel:+917267808563" role="menuitem">+91 72678 08563</a>
+          <a href="mailto:ananyaa.mishra02@gmail.com" role="menuitem">ananyaa.mishra02@gmail.com</a>
+        </div>
+      </div>
     </div>
   </nav>
 </div>
@@ -806,6 +860,26 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(s => spy.observe(s));
+
+  (function(){
+    var sayWrap = document.getElementById('navSay');
+    var sayBtn = document.getElementById('sayHelloBtn');
+    function closeSay(){
+      sayWrap.classList.remove('open');
+      sayBtn.setAttribute('aria-expanded', 'false');
+    }
+    sayBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = sayWrap.classList.toggle('open');
+      sayBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if (!sayWrap.contains(e.target)) closeSay();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeSay();
+    });
+  })();
 
   (function(){
     function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }

@@ -417,12 +417,11 @@
   @media (max-width:700px){ .project-grid{grid-template-columns:1fr;} }
 
   /* ---------- Skills ---------- */
-  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding-bottom:100px;}
-  .skill-cat{background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:22px 24px;}
-  .skill-cat h3{font-family:var(--font-display); font-size:14px; font-weight:700; margin:0 0 14px; display:flex; align-items:center; gap:8px;}
-  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
-  .skill-tags span{font-size:13px; font-weight:600; color:var(--amber); background:var(--amber-soft); border-radius:999px; padding:7px 13px;}
-  @media (max-width:700px){ .skills-grid{grid-template-columns:1fr;} }
+  .skills-list{display:flex; flex-direction:column; padding-bottom:100px; border-top:1px solid var(--border);}
+  .skill-row{display:grid; grid-template-columns:220px 1fr; gap:32px; padding:24px 0; border-bottom:1px solid var(--border);}
+  .skill-row h3{font-family:var(--font-display); font-size:16px; font-weight:700; margin:0; color:var(--text);}
+  .skill-row p{margin:0; font-size:14.5px; line-height:1.75; color:var(--text-dim);}
+  @media (max-width:700px){ .skill-row{grid-template-columns:1fr; gap:8px; padding:20px 0;} }
 
   /* ---------- Education ---------- */
   .edu-list{margin-bottom:100px; display:flex; flex-direction:column; gap:14px;}
@@ -749,48 +748,30 @@
     <div class="kicker">Technical stack</div>
     <h2 class="heading">What I build with.</h2>
 
-    <div class="skills-grid reveal">
-      <div class="skill-cat">
+    <div class="skills-list reveal">
+      <div class="skill-row">
         <h3>GenAI / LLM</h3>
-        <div class="skill-tags">
-          <span>OpenAI API</span><span>Anthropic Claude</span><span>Ollama</span><span>Hugging Face</span>
-          <span>LlamaIndex</span><span>FAISS</span><span>BGE</span><span>Embeddings</span><span>Prompt Engineering</span>
-        </div>
+        <p>OpenAI API, Anthropic Claude, Ollama, Hugging Face, LlamaIndex, FAISS, BGE, embeddings, prompt engineering</p>
       </div>
-      <div class="skill-cat">
+      <div class="skill-row">
         <h3>Agents &amp; MCP</h3>
-        <div class="skill-tags">
-          <span>Model Context Protocol</span><span>Agent Orchestration</span><span>Multi-model Routing</span>
-          <span>RAG Pipelines</span><span>Guardrails</span><span>HITL</span><span>Streaming Responses</span>
-        </div>
+        <p>Model Context Protocol, agent orchestration, multi-model routing, RAG pipelines, guardrails, HITL, streaming responses</p>
       </div>
-      <div class="skill-cat">
+      <div class="skill-row">
         <h3>Evaluation &amp; Observability</h3>
-        <div class="skill-tags">
-          <span>deepeval</span><span>Langfuse</span><span>LLM-as-judge</span><span>Grounding Metrics</span>
-          <span>A/B Testing</span><span>Regression Suites</span>
-        </div>
+        <p>deepeval, Langfuse, LLM-as-judge, grounding metrics, A/B testing, regression suites</p>
       </div>
-      <div class="skill-cat">
+      <div class="skill-row">
         <h3>ML / DL</h3>
-        <div class="skill-tags">
-          <span>Regression</span><span>Classification</span><span>Clustering</span><span>NLP</span>
-          <span>TensorFlow</span><span>PyTorch</span><span>OpenCV</span>
-        </div>
+        <p>Regression, classification, clustering, NLP, TensorFlow, PyTorch, OpenCV</p>
       </div>
-      <div class="skill-cat">
+      <div class="skill-row">
         <h3>Backend &amp; Data</h3>
-        <div class="skill-tags">
-          <span>FastAPI</span><span>Flask</span><span>Supabase</span><span>PostgreSQL</span>
-          <span>Snowflake</span><span>SQLite</span><span>REST APIs</span><span>Async Processing</span>
-        </div>
+        <p>FastAPI, Flask, Supabase, PostgreSQL, Snowflake, SQLite, REST APIs, async processing</p>
       </div>
-      <div class="skill-cat">
+      <div class="skill-row">
         <h3>Frontend &amp; Systems</h3>
-        <div class="skill-tags">
-          <span>React (Vite + Tailwind)</span><span>Framer Motion</span><span>Chart.js</span>
-          <span>Microservices</span><span>Mermaid</span><span>DBMS</span><span>DSA</span>
-        </div>
+        <p>React (Vite + Tailwind), Framer Motion, Chart.js, microservices, Mermaid, DBMS, DSA</p>
       </div>
     </div>
   </section>
